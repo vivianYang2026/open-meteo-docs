@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Open-Meteo Forecast API (sample documentation)
+  description: Unofficial sample documentation written for a portfolio project.
+  version: "1.0"
+servers:
+  - url: https://api.open-meteo.com
+paths:
+  /v1/forecast:
+    get:
+      summary: Get current weather conditions and forecasts for a location
+      parameters:
+        - name: latitude
+          in: query
+          required: true
+          description: A north-south position on Earth, in decimal degrees. Valid values are -90 (south) to 90 (north), where 0 is the equator.
+          schema:
+            type: number
+            example: 25.03
+        - name: longitude
+          in: query
+          required: true
+          description: An east-west position on Earth, in decimal degrees. Valid values are -180 (west) to 180 (east), where 0 is the prime meridian.
+          schema:
+            type: number
+            example: 121.56
+        - name: current
+          in: query
+          required: false
+          description: A list of current weather values, separated by commas. Leave it out, the response contains no weather values. For all available values, see the [Open-Meteo documentation](https://open-meteo.com/en/docs)
+          schema:
+            type: string
+            example: temperature_2m,wind_speed_10m
+        - name: timezone
+          in: query
+          required: false
+          description: The name of a region that follows one local clock, such as Asia/Taipei. Leave it out, the response uses GMT. Setting it changes the `time` values and `utc_offset_seconds` in the response to that region's clock. For all available values, see the [Open-Meteo documentation](https://open-meteo.com/en/docs)
+          schema:
+            type: string
+            default: GMT
+            example: Asia/Taipei
+
+      responses:
+        "200":
+          description: Weather data for the nearest point in the weather grid.
+          content:
+            application/json:
+              example:
+                    {
+                    "latitude": 25.06151,
+                    "longitude": 121.5194,
+                    "generationtime_ms": 0.023365020751953125,
+                    "utc_offset_seconds": 0,
+                    "timezone": "GMT",
+                    "timezone_abbreviation": "GMT",
+                    "elevation": 18.0,
+                    "current_units": {
+                        "time": "iso8601",
+                        "interval": "seconds",
+                        "temperature_2m": "°C"
+                    },
+                    "current": {
+                        "time": "2026-12-05T10:15",
+                        "interval": 900,
+                        "temperature_2m": 23.2
+                    }
+                    }
+
+        "400":
+          description: The request was invalid, for example because latitude is outside the range -90 to 90 or longitude is outside the range -180 to 180.
+          content:
+            application/json:
+              example:
+                reason: "Latitude must be in range of -90 to 90°. Given: 900.0."
+                error: true
