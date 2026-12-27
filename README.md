@@ -3,7 +3,9 @@
 Sample developer documentation for the [Open-Meteo Forecast API](https://open-meteo.com/),
 a free weather API that requires no API key.
 
-**Status:** Last updated December 27, 2026.
+**Live site:** [vivianyang2026.github.io/open-meteo-docs](https://vivianyang2026.github.io/open-meteo-docs/)
+
+**Status:** In progress. Last updated December 27, 2026.
 
 ## Planned contents
 
