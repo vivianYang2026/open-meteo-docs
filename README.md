@@ -3,7 +3,7 @@
 Sample developer documentation for the [Open-Meteo Forecast API](https://open-meteo.com/),
 a free weather API that requires no API key.
 
-**Status:** In progress. Last updated December 05, 2026.
+**Status:** Last updated December 27, 2026.
 
 ## Planned contents
 
@@ -15,7 +15,7 @@ a free weather API that requires no API key.
 
 - Every command and code sample is tested on Ubuntu (WSL) before publishing.
 - Troubleshooting entries are based on real errors that occurred during testing.
-- Documents are written in Markdown and will be published with Docusaurus on GitHub Pages.
+- Documents are written in Markdown and published with Docusaurus on GitHub Pages.
 
 ## Author
 
